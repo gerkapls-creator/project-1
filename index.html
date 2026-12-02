@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weboldalam</title>
+  <meta name="description" content="Az oldal rövid leírása a keresőmotoroknak.">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #1d2521;
+      --muted: #5b6761;
+      --accent: #1f6f5c;
+      --accent-text: #ffffff;
+      --line: #dde3df;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121714;
+        --surface: #1a211d;
+        --text: #e8eeea;
+        --muted: #9aa8a0;
+        --accent: #4fb89d;
+        --accent-text: #0d1511;
+        --line: #2b352f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1, h2, h3, nav, .btn, label, input, textarea, button {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .75rem; padding-top: 1rem; padding-bottom: 1rem;
+    }
+    .logo { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); font-family: system-ui, sans-serif; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+    .hero { padding: 5rem 0 4rem; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; margin: 0 0 1rem; max-width: 18ch; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 55ch; margin: 0 0 1.75rem; }
+    .btn {
+      display: inline-block; padding: .8rem 1.4rem; border-radius: 6px;
+      background: var(--accent); color: var(--accent-text);
+      text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font-size: 1rem;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    section { padding: 3rem 0; border-top: 1px solid var(--line); }
+    section h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+    .item h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+    .item p { margin: 0; color: var(--muted); }
+    form { display: grid; gap: 1rem; max-width: 520px; }
+    label { display: grid; gap: .35rem; font-weight: 600; }
+    input, textarea {
+      padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 6px;
+      background: var(--surface); color: var(--text); font-size: 1rem;
+    }
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .95rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">Weboldalam</a>
+      <nav aria-label="Főmenü">
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#rolunk">Rólunk</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+
+      <div class="hero">
+        <h1>Ide kerül az oldal fő üzenete</h1>
+        <p>Egy-két mondat arról, hogy mit kínálsz, és kinek szól az oldal.</p>
+        <a class="btn" href="#kapcsolat">Kapcsolatfelvétel</a>
+      </div>
+
+      <section id="szolgaltatasok">
+        <h2>Szolgáltatások</h2>
+        <div class="grid">
+          <div class="item">
+            <h3>Első szolgáltatás</h3>
+            <p>Rövid leírás arról, mit kap az ügyfél.</p>
+          </div>
+          <div class="item">
+            <h3>Második szolgáltatás</h3>
+            <p>Rövid leírás arról, mit kap az ügyfél.</p>
+          </div>
+          <div class="item">
+            <h3>Harmadik szolgáltatás</h3>
+            <p>Rövid leírás arról, mit kap az ügyfél.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rolunk">
+        <h2>Rólunk</h2>
+        <p>Itt mutatkozhatsz be: ki vagy, mióta foglalkozol a témával, és miért érdemes téged választani.</p>
+      </section>
+
+      <section id="kapcsolat">
+        <h2>Kapcsolat</h2>
+        <form action="#" method="post">
+          <label>Név
+            <input type="text" name="nev" required>
+          </label>
+          <label>E-mail
+            <input type="email" name="email" required>
+          </label>
+          <label>Üzenet
+            <textarea name="uzenet" rows="5" required></textarea>
+          </label>
+          <button class="btn" type="submit">Üzenet küldése</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Weboldalam. Minden jog fenntartva.</div>
+  </footer>
+
+</body>
+</html>
